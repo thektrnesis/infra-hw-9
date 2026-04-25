@@ -1,0 +1,12 @@
+vkcs_username   = "408775@niuitmo.ru"
+vkcs_password   = "pupupu"
+vkcs_project_id = "9889025d259240c780fdc6935d9cd0f1"
+vkcs_region     = "RegionOne"
+vkcs_auth_url   = "https://msk.cloud.vk.com/infra/identity/v3/"
+
+stand_name        = "test"
+image_name        = "debian-13-202602051630.gite7a38aaf"
+flavor_name       = "STD2-1-1"
+availability_zone = "GZ1"
+volume_type       = "ceph-ssd"
+disk_size         = 10

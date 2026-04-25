@@ -1,0 +1,27 @@
+#cloud-config
+package_update: true
+packages:
+  - haproxy
+write_files:
+  - path: /etc/haproxy/haproxy.cfg
+    permissions: "0644"
+    content: |
+      global
+          log stdout format raw local0
+          maxconn 4096
+      defaults
+          mode http
+          timeout connect 5s
+          timeout client 30s
+          timeout server 30s
+      frontend fe_main
+          bind *:${listen_port}
+          default_backend be_app
+      backend be_app
+          balance roundrobin
+%{ for idx, ip in backend_ips ~}
+          server srv${idx} ${ip}:80 check inter 3s rise 2 fall 3
+%{ endfor ~}
+runcmd:
+  - systemctl enable haproxy
+  - systemctl restart haproxy

@@ -7,3 +7,5 @@ crash.log
 *.auto.tfvars
 *.auto.tfvars.json
 secrets/
+scripts/s3-credentials.sh
+terraform.tfvars
